@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="dbup-postgresql" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Interchange.Application/Interchange.Application.csproj" />
+    <ProjectReference Include="../Interchange.Infrastructure/Interchange.Infrastructure.csproj" />
+    <ProjectReference Include="../Interchange.Extensions/Interchange.Extensions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Interchange.Integration.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Databases remember migrations by these names. Changing them would run every migration again. -->
+    <EmbeddedResource Include="../../db/migrations/*.sql" LogicalName="Interchange.Migrator.Migrations.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

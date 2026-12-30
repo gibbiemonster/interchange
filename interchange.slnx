@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Interchange.Api/Interchange.Api.csproj" />
+    <Project Path="src/Interchange.Application/Interchange.Application.csproj" />
+    <Project Path="src/Interchange.Cli/Interchange.Cli.csproj" />
+    <Project Path="src/Interchange.Domain/Interchange.Domain.csproj" />
+    <Project Path="src/Interchange.Extensions/Interchange.Extensions.csproj" />
+    <Project Path="src/Interchange.Infrastructure/Interchange.Infrastructure.csproj" />
+    <Project Path="src/Interchange.Ingest/Interchange.Ingest.csproj" />
+  </Folder>
+</Solution>

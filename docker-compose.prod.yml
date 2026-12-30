@@ -1,0 +1,135 @@
+x-postgres-image: &postgres-image
+  image: interchange-postgres:17-3.5-walg-3.0.9
+  platform: linux/amd64
+
+x-trusted-proxy: &trusted-proxy
+  Interchange__ForwardedHeaders__KnownNetworks__0: 172.30.0.0/24
+
+# Workstation GC and a compacting heap: the VM has 4 GB, and the mem_limits below are sized to fit it.
+x-lean-gc: &lean-gc
+  DOTNET_gcServer: "0"
+  DOTNET_GCConserveMemory: "5"
+
+services:
+  postgres:
+    <<: *postgres-image
+    build: { context: deploy/postgres }
+    # The VM's internal address only, for departures-api on Cloud Run (VPC firewall: departures-run subnet).
+    ports: !override ["10.10.0.2:5432:5432"]
+    restart: unless-stopped
+    shm_size: 256m
+    mem_limit: 1280m
+    stop_grace_period: 60s
+    environment:
+      WALG_GS_PREFIX: ${WALG_GS_PREFIX:?set WALG_GS_PREFIX in .env}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=1GB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - work_mem=8MB
+      - -c
+      - max_wal_size=2GB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - wal_level=replica
+      - -c
+      - wal_compression=on
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_command=wal-g wal-push %p
+      - -c
+      - archive_timeout=600
+
+  postgres-backup:
+    <<: *postgres-image
+    pull_policy: never
+    entrypoint: ["walg-daily-backup"]
+    user: postgres
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      WALG_GS_PREFIX: ${WALG_GS_PREFIX:?set WALG_GS_PREFIX in .env}
+      WALG_BACKUP_HOUR_UTC: "3"
+      WALG_RETAIN_FULL: "7"
+      WALG_UPLOAD_CONCURRENCY: "2"
+    volumes: ["pgdata:/var/lib/postgresql/data:ro"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  redis:
+    image: redis:7.4.12-alpine
+    ports: !reset []
+    restart: unless-stopped
+    mem_limit: 512m
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 384mb
+      # When full, what expires soonest goes first: replaced live data, never the locks or the current data.
+      - --maxmemory-policy
+      - volatile-ttl
+
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:9.5.2
+    profiles: [observability]
+    ports: !reset []
+
+  migrate:
+    mem_limit: 256m
+
+  cli:
+    mem_limit: 256m
+    environment:
+      <<: *lean-gc
+
+  api:
+    ports: !reset []
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      <<: [*trusted-proxy, *lean-gc]
+      ConnectionStrings__Interchange: ${ConnectionStrings__Interchange:?set ConnectionStrings__Interchange in .env};Maximum Pool Size=15
+      Interchange__Api__PublicOrigins: ${PUBLIC_SITE_ORIGIN:?set PUBLIC_SITE_ORIGIN in .env}
+      # MOTIS, on the NUC at home, through the WireGuard tunnel. It has street data, so its walks are real ones.
+      Interchange__Planner__Url: http://10.77.0.2:8099
+      Interchange__Planner__HasStreets: "true"
+
+  ingest:
+    restart: unless-stopped
+    mem_limit: 1536m
+    environment:
+      <<: *lean-gc
+      Interchange__Ingest__StaticRefresh__MaxConcurrentImports: "1"
+      ConnectionStrings__Interchange: ${ConnectionStrings__Interchange:?set ConnectionStrings__Interchange in .env};Maximum Pool Size=20
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.10.7
+    command: ["tunnel", "--no-autoupdate", "run"]
+    restart: unless-stopped
+    mem_limit: 96m
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on: [api]
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

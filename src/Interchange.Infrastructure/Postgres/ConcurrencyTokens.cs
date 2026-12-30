@@ -1,0 +1,30 @@
+// Copyright 2026 gibbiemonster
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+using System.Runtime.CompilerServices;
+
+namespace Interchange.Infrastructure.Postgres;
+
+internal static class ConcurrencyTokens
+{
+    private static readonly ConditionalWeakTable<object, StrongBox<long>> Tokens = new();
+
+    public static void Record(object aggregate, long xmin) => Tokens.AddOrUpdate(aggregate, new StrongBox<long>(xmin));
+
+    public static long Expected(object aggregate) =>
+        Tokens.TryGetValue(aggregate, out var box)
+            ? box.Value
+            : throw new InvalidOperationException(
+                $"Load or add {aggregate.GetType().Name} through its repository before saving it; it has no concurrency token.");
+}

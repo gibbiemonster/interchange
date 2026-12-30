@@ -1,0 +1,70 @@
+x-env: &env
+  env_file:
+    - path: .env
+      required: true
+
+x-cli: &cli
+  <<: *env
+  image: interchange-cli
+  build: { context: ., args: { PROJECT: Interchange.Cli } }
+
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    <<: *env
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["6379:6379"]
+
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    <<: *env
+    ports: ["18888:18888"]
+
+  migrate:
+    <<: *cli
+    command: ["migrate"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: ., args: { PROJECT: Interchange.Api } }
+    <<: *env
+    ports: ["8080:8080"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+
+  ingest:
+    build: { context: ., args: { PROJECT: Interchange.Ingest } }
+    <<: *env
+    volumes: ["feeds:/data/feeds"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+
+  # Only runs when asked: deploy/interchange, or docker compose run --rm cli.
+  cli:
+    <<: *cli
+    profiles: [cli]
+    environment:
+      # Who the change log says did it.
+      INTERCHANGE_ACTOR: ${USER:-}
+      # The image has no Kerberos, and trying it prints a warning every time.
+      PGGSSENCMODE: disable
+    volumes: ["feeds:/data/feeds"]
+
+volumes:
+  pgdata:
+  feeds:

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Interchange.Integration.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Interchange.Application/Interchange.Application.csproj" />
+    <ProjectReference Include="../Interchange.Infrastructure/Interchange.Infrastructure.csproj" />
+    <ProjectReference Include="../Interchange.Extensions/Interchange.Extensions.csproj" />
+  </ItemGroup>
+</Project>

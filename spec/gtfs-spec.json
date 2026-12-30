@@ -1,0 +1,2170 @@
+{
+  "specRevision": "2026-04-27 (gtfs.org Schedule Reference, 'Revised April 27, 2026'; source google/transit gtfs/spec/en/reference.md)",
+  "files": [
+    {
+      "file": "agency.txt",
+      "table": "agency",
+      "format": "csv",
+      "presence": "required",
+      "primaryKey": [
+        "agency_id"
+      ],
+      "columns": [
+        {
+          "name": "agency_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_name",
+          "type": "Text",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_url",
+          "type": "Url",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_timezone",
+          "type": "Timezone",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_lang",
+          "type": "LanguageCode",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_phone",
+          "type": "PhoneNumber",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_fare_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_email",
+          "type": "Email",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "cemv_support",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "stops.txt",
+      "table": "stops",
+      "format": "csv",
+      "presence": "conditionally_required",
+      "primaryKey": [
+        "stop_id"
+      ],
+      "columns": [
+        {
+          "name": "stop_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_code",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_name",
+          "type": "Text",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "tts_stop_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_desc",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_lat",
+          "type": "Latitude",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "stop_lon",
+          "type": "Longitude",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "zone_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "location_type",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "parent_station",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_timezone",
+          "type": "Timezone",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "wheelchair_boarding",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "level_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "platform_code",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_access",
+          "type": "Enum",
+          "presence": "conditionally_forbidden",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        }
+      ],
+      "dbOnlyColumns": [
+        "location"
+      ],
+      "dbOnlyTables": [
+        "stop_search",
+        "map_segments"
+      ]
+    },
+    {
+      "file": "routes.txt",
+      "table": "routes",
+      "format": "csv",
+      "presence": "required",
+      "primaryKey": [
+        "route_id"
+      ],
+      "columns": [
+        {
+          "name": "route_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_short_name",
+          "type": "Text",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_long_name",
+          "type": "Text",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_desc",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_type",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            11,
+            12
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "route_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_color",
+          "type": "Color",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_text_color",
+          "type": "Color",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_sort_order",
+          "type": "NonNegativeInteger",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "continuous_pickup",
+          "type": "Enum",
+          "presence": "conditionally_forbidden",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "continuous_drop_off",
+          "type": "Enum",
+          "presence": "conditionally_forbidden",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "network_id",
+          "type": "Id",
+          "presence": "conditionally_forbidden",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "cemv_support",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "trips.txt",
+      "table": "trips",
+      "format": "csv",
+      "presence": "required",
+      "primaryKey": [
+        "trip_id"
+      ],
+      "columns": [
+        {
+          "name": "route_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "service_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "trip_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "trip_headsign",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "trip_short_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "direction_id",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "block_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "shape_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "wheelchair_accessible",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "bikes_allowed",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "cars_allowed",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "safe_duration_factor",
+          "type": "Float",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "safe_duration_offset",
+          "type": "Float",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "double precision"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "stop_times.txt",
+      "table": "stop_times",
+      "format": "csv",
+      "presence": "required",
+      "primaryKey": [
+        "trip_id",
+        "stop_sequence"
+      ],
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "arrival_time",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "departure_time",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "stop_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "location_group_id",
+          "type": "Id",
+          "presence": "conditionally_forbidden",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "location_id",
+          "type": "Id",
+          "presence": "conditionally_forbidden",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_sequence",
+          "type": "NonNegativeInteger",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "stop_headsign",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "start_pickup_drop_off_window",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "end_pickup_drop_off_window",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "pickup_type",
+          "type": "Enum",
+          "presence": "conditionally_forbidden",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "drop_off_type",
+          "type": "Enum",
+          "presence": "conditionally_forbidden",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "continuous_pickup",
+          "type": "Enum",
+          "presence": "conditionally_forbidden",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "continuous_drop_off",
+          "type": "Enum",
+          "presence": "conditionally_forbidden",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "shape_dist_traveled",
+          "type": "NonNegativeFloat",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "timepoint",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "pickup_booking_rule_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "drop_off_booking_rule_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": [
+        "stop_routes"
+      ]
+    },
+    {
+      "file": "calendar.txt",
+      "table": "calendar",
+      "format": "csv",
+      "presence": "conditionally_required",
+      "primaryKey": [
+        "service_id"
+      ],
+      "columns": [
+        {
+          "name": "service_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "monday",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "tuesday",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "wednesday",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "thursday",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "friday",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "saturday",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "sunday",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "start_date",
+          "type": "Date",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "date"
+        },
+        {
+          "name": "end_date",
+          "type": "Date",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "date"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "calendar_dates.txt",
+      "table": "calendar_dates",
+      "format": "csv",
+      "presence": "conditionally_required",
+      "primaryKey": [
+        "service_id",
+        "date"
+      ],
+      "columns": [
+        {
+          "name": "service_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "date",
+          "type": "Date",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "date"
+        },
+        {
+          "name": "exception_type",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "fare_attributes.txt",
+      "table": "fare_attributes",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "fare_id"
+      ],
+      "columns": [
+        {
+          "name": "fare_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "price",
+          "type": "NonNegativeFloat",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "currency_type",
+          "type": "CurrencyCode",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "payment_method",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "transfers",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "agency_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "transfer_duration",
+          "type": "NonNegativeInteger",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "integer"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "fare_rules.txt",
+      "table": "fare_rules",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [],
+      "columns": [
+        {
+          "name": "fare_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "origin_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "destination_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "contains_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "timeframes.txt",
+      "table": "timeframes",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [],
+      "columns": [
+        {
+          "name": "timeframe_group_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "start_time",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "end_time",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "service_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "rider_categories.txt",
+      "table": "rider_categories",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "rider_category_id"
+      ],
+      "columns": [
+        {
+          "name": "rider_category_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "rider_category_name",
+          "type": "Text",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "is_default_fare_category",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "eligibility_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "fare_media.txt",
+      "table": "fare_media",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "fare_media_id"
+      ],
+      "columns": [
+        {
+          "name": "fare_media_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "fare_media_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "fare_media_type",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "dbType": "smallint"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "fare_products.txt",
+      "table": "fare_products",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "fare_product_id",
+        "rider_category_id",
+        "fare_media_id"
+      ],
+      "columns": [
+        {
+          "name": "fare_product_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "fare_product_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "rider_category_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "fare_media_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "amount",
+          "type": "CurrencyAmount",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "numeric"
+        },
+        {
+          "name": "currency",
+          "type": "CurrencyCode",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "fare_leg_rules.txt",
+      "table": "fare_leg_rules",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "network_id",
+        "from_area_id",
+        "to_area_id",
+        "from_timeframe_group_id",
+        "to_timeframe_group_id",
+        "fare_product_id"
+      ],
+      "columns": [
+        {
+          "name": "leg_group_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "network_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "from_area_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_area_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "from_timeframe_group_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_timeframe_group_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "fare_product_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "rule_priority",
+          "type": "NonNegativeInteger",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "integer"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "fare_leg_join_rules.txt",
+      "table": "fare_leg_join_rules",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "from_network_id",
+        "to_network_id",
+        "from_stop_id",
+        "to_stop_id"
+      ],
+      "columns": [
+        {
+          "name": "from_network_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_network_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "from_stop_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_stop_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "fare_transfer_rules.txt",
+      "table": "fare_transfer_rules",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "from_leg_group_id",
+        "to_leg_group_id",
+        "fare_product_id",
+        "transfer_count",
+        "duration_limit"
+      ],
+      "columns": [
+        {
+          "name": "from_leg_group_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_leg_group_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "transfer_count",
+          "type": "NonZeroInteger",
+          "presence": "conditionally_forbidden",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "duration_limit",
+          "type": "PositiveInteger",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "duration_limit_type",
+          "type": "Enum",
+          "presence": "conditionally_required",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "fare_transfer_type",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "fare_product_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "areas.txt",
+      "table": "areas",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "area_id"
+      ],
+      "columns": [
+        {
+          "name": "area_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "area_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "stop_areas.txt",
+      "table": "stop_areas",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [],
+      "columns": [
+        {
+          "name": "area_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "networks.txt",
+      "table": "networks",
+      "format": "csv",
+      "presence": "conditionally_forbidden",
+      "primaryKey": [
+        "network_id"
+      ],
+      "columns": [
+        {
+          "name": "network_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "network_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "route_networks.txt",
+      "table": "route_networks",
+      "format": "csv",
+      "presence": "conditionally_forbidden",
+      "primaryKey": [
+        "route_id"
+      ],
+      "columns": [
+        {
+          "name": "network_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "shapes.txt",
+      "table": "shapes",
+      "format": "csv",
+      "presence": "conditionally_required",
+      "primaryKey": [
+        "shape_id",
+        "shape_pt_sequence"
+      ],
+      "columns": [
+        {
+          "name": "shape_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "shape_pt_lat",
+          "type": "Latitude",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "shape_pt_lon",
+          "type": "Longitude",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "shape_pt_sequence",
+          "type": "NonNegativeInteger",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "shape_dist_traveled",
+          "type": "NonNegativeFloat",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "double precision"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": [
+        "shape_lines"
+      ]
+    },
+    {
+      "file": "frequencies.txt",
+      "table": "frequencies",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "trip_id",
+        "start_time"
+      ],
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "start_time",
+          "type": "Time",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "end_time",
+          "type": "Time",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "headway_secs",
+          "type": "PositiveInteger",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "exact_times",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "transfers.txt",
+      "table": "transfers",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "from_stop_id",
+        "to_stop_id",
+        "from_trip_id",
+        "to_trip_id",
+        "from_route_id",
+        "to_route_id"
+      ],
+      "columns": [
+        {
+          "name": "from_stop_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_stop_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "from_route_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_route_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "from_trip_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_trip_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "transfer_type",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "min_transfer_time",
+          "type": "NonNegativeInteger",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "pathways.txt",
+      "table": "pathways",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "pathway_id"
+      ],
+      "columns": [
+        {
+          "name": "pathway_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "from_stop_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "to_stop_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "pathway_mode",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "is_bidirectional",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "length",
+          "type": "NonNegativeFloat",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "traversal_time",
+          "type": "PositiveInteger",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "stair_count",
+          "type": "Integer",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "max_slope",
+          "type": "Float",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "min_width",
+          "type": "PositiveFloat",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "signposted_as",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "reversed_signposted_as",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "levels.txt",
+      "table": "levels",
+      "format": "csv",
+      "presence": "conditionally_required",
+      "primaryKey": [
+        "level_id"
+      ],
+      "columns": [
+        {
+          "name": "level_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "level_index",
+          "type": "Float",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "double precision"
+        },
+        {
+          "name": "level_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "location_groups.txt",
+      "table": "location_groups",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "location_group_id"
+      ],
+      "columns": [
+        {
+          "name": "location_group_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "location_group_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "location_group_stops.txt",
+      "table": "location_group_stops",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [],
+      "columns": [
+        {
+          "name": "location_group_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "locations.geojson",
+      "table": "locations",
+      "format": "geojson",
+      "presence": "optional",
+      "primaryKey": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_name",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "stop_desc",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [
+        "geom"
+      ],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "booking_rules.txt",
+      "table": "booking_rules",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "booking_rule_id"
+      ],
+      "columns": [
+        {
+          "name": "booking_rule_id",
+          "type": "Id",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "booking_type",
+          "type": "Enum",
+          "presence": "required",
+          "enumValues": [
+            0,
+            1,
+            2
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "prior_notice_duration_min",
+          "type": "Integer",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "prior_notice_duration_max",
+          "type": "Integer",
+          "presence": "conditionally_forbidden",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "prior_notice_last_day",
+          "type": "Integer",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "prior_notice_last_time",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "prior_notice_start_day",
+          "type": "Integer",
+          "presence": "conditionally_forbidden",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "prior_notice_start_time",
+          "type": "Time",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "integer"
+        },
+        {
+          "name": "prior_notice_service_id",
+          "type": "Id",
+          "presence": "conditionally_forbidden",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "message",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "pickup_message",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "drop_off_message",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "phone_number",
+          "type": "PhoneNumber",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "info_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "booking_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "translations.txt",
+      "table": "translations",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "table_name",
+        "field_name",
+        "language",
+        "record_id",
+        "record_sub_id",
+        "field_value"
+      ],
+      "columns": [
+        {
+          "name": "table_name",
+          "type": "Text",
+          "presence": "required",
+          "enumValues": [
+            "agency",
+            "stops",
+            "routes",
+            "trips",
+            "stop_times",
+            "pathways",
+            "levels",
+            "feed_info",
+            "attributions"
+          ],
+          "dbType": "text"
+        },
+        {
+          "name": "field_name",
+          "type": "Text",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "language",
+          "type": "LanguageCode",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "translation",
+          "type": "Text",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "record_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "record_sub_id",
+          "type": "Id",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "field_value",
+          "type": "Text",
+          "presence": "conditionally_required",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "feed_info.txt",
+      "table": "feed_info",
+      "format": "csv",
+      "presence": "conditionally_required",
+      "primaryKey": [],
+      "columns": [
+        {
+          "name": "feed_publisher_name",
+          "type": "Text",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "feed_publisher_url",
+          "type": "Url",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "feed_lang",
+          "type": "LanguageCode",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "default_lang",
+          "type": "LanguageCode",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "feed_start_date",
+          "type": "Date",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "date"
+        },
+        {
+          "name": "feed_end_date",
+          "type": "Date",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "date"
+        },
+        {
+          "name": "feed_version",
+          "type": "Text",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "feed_contact_email",
+          "type": "Email",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "feed_contact_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    },
+    {
+      "file": "attributions.txt",
+      "table": "attributions",
+      "format": "csv",
+      "presence": "optional",
+      "primaryKey": [
+        "attribution_id"
+      ],
+      "columns": [
+        {
+          "name": "attribution_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "agency_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "route_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "trip_id",
+          "type": "Id",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "organization_name",
+          "type": "Text",
+          "presence": "required",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "is_producer",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "is_operator",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "is_authority",
+          "type": "Enum",
+          "presence": "optional",
+          "enumValues": [
+            0,
+            1
+          ],
+          "dbType": "smallint"
+        },
+        {
+          "name": "attribution_url",
+          "type": "Url",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "attribution_email",
+          "type": "Email",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        },
+        {
+          "name": "attribution_phone",
+          "type": "PhoneNumber",
+          "presence": "optional",
+          "enumValues": null,
+          "dbType": "text"
+        }
+      ],
+      "dbOnlyColumns": [],
+      "dbOnlyTables": []
+    }
+  ]
+}
