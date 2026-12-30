@@ -17,6 +17,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Interchange.Application.Schedule;
+using Interchange.Infrastructure.Web;
 
 namespace Interchange.Infrastructure.Schedule;
 
@@ -50,6 +51,7 @@ internal static class ScheduleInfrastructure
         services.AddHttpClient<IStaticFeedFetcher, HttpStaticFeedFetcher>(HttpStaticFeedFetcher.HttpClientName, (sp, client) =>
             {
                 client.Timeout = sp.GetRequiredService<StaticFetchOptions>().Timeout + TimeSpan.FromSeconds(30);
+                OutboundUserAgent.Apply(client, sp.GetRequiredService<IConfiguration>());
             })
             .RemoveAllLoggers();
         return services;

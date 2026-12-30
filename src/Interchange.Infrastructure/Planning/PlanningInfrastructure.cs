@@ -16,6 +16,7 @@ using System.Net;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Interchange.Application.Query;
+using Interchange.Infrastructure.Web;
 
 namespace Interchange.Infrastructure.Planning;
 
@@ -25,7 +26,11 @@ internal static class PlanningInfrastructure
     {
         services.AddSingleton(MotisOptions.From(configuration));
         // The client's own logs would record each address asked for, which says where riders are.
-        services.AddHttpClient<ITripRouter, MotisRouter>(client => client.Timeout = MotisRouter.Timeout)
+        services.AddHttpClient<ITripRouter, MotisRouter>((sp, client) =>
+            {
+                client.Timeout = MotisRouter.Timeout;
+                OutboundUserAgent.Apply(client, sp.GetRequiredService<IConfiguration>());
+            })
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All })
             .RemoveAllLoggers();
         return services;

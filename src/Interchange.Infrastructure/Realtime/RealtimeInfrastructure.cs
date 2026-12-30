@@ -13,9 +13,11 @@
 // limitations under the License.
 
 using System.Net;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Interchange.Application.Realtime;
+using Interchange.Infrastructure.Web;
 
 namespace Interchange.Infrastructure.Realtime;
 
@@ -27,10 +29,11 @@ internal static class RealtimeInfrastructure
         services.TryAddSingleton<IStopPatternProvider, NpgsqlStopPatternProvider>();
         services.TryAddSingleton<IRealtimePollLog, NpgsqlRealtimePollLog>();
 
-        services.AddHttpClient<IRealtimeFetcher, HttpRealtimeFetcher>(HttpRealtimeFetcher.HttpClientName, client =>
+        services.AddHttpClient<IRealtimeFetcher, HttpRealtimeFetcher>(HttpRealtimeFetcher.HttpClientName, (sp, client) =>
             {
                 client.Timeout = HttpRealtimeFetcher.TransportTimeout;
                 client.MaxResponseContentBufferSize = HttpRealtimeFetcher.MaxResponseBytes;
+                OutboundUserAgent.Apply(client, sp.GetRequiredService<IConfiguration>());
             })
             // Trafiklab answers 406 to anyone who doesn't accept gzip, and everyone else's files get smaller.
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All })
